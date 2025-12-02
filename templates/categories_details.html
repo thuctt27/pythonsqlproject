@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Category: {{ category.name }}</h1>
+
+<p>ID: {{ category.id }}</p>
+
+<a href="{{ url_for('categories') }}">Return to categories</a>
+
+{% endblock %}

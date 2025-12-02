@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1> Products </h1>
+<ul>
+    {% for p in products %}
+        <li> product: {{p.name}}, price:{{p.price}}, avalable:{{p.available}} </li>
+    {% endfor %}
+<ul>
+
+{% endblock %}

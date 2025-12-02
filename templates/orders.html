@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1> Orders </h1>>
+<ul>
+    {% for o in orders %}
+    <li><a href="{{url_for('order_by_id',id=o.id)}}">
+        order_id: {{o.id}},  </a> <br>
+      
+        customer :{{o.customer.name}}, <br>
+        
+        create:{{o.created}} <br>
+        <hr>
+      
+    </li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

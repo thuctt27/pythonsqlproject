@@ -1,6 +1,9 @@
 from db import db
 from app import app 
-from models import Category,Product, Customer
+from models import Category,Product, Customer, Order, ProductOrder
+from sqlalchemy import select, func
+import random
+from datetime import datetime,timedelta 
 import sys
 import csv 
 def create_table():
@@ -10,6 +13,26 @@ def create_table():
 def drop_table():
     with app.app_context():
         db.drop_all()
+
+def generate_order(): 
+    with app.app_context():
+        random_customer = db.session.execute(select(Customer).order_by(func.random())).scalar()
+        days = random.randint(1,30)
+        random_date = datetime.now() - timedelta(days=random.randint(1, 3), hours=random.randint(0, 15), minutes=random.randint(0, 30))
+        new_order = Order(customer= random_customer,created=random_date)
+        db.session.add(new_order)
+
+        num_product = random.randint(4,6)
+        random_product = db.session.execute(select(Product).order_by(func.random()).limit(num_product)).scalars().all()
+        for prod in random_product:
+            item = ProductOrder(
+                quantity = random.randint(1,5),
+                product = prod,
+                order = new_order
+            )
+            db.session.add(item)
+        db.session.commit()
+
 
 def import_table(csv_path="products.csv"):
     with app.app_context():
@@ -58,6 +81,8 @@ if __name__ == "__main__":
             import_table()
         elif command == "customers":
             import_customers()
+        elif command == "order":
+            generate_order()
         else:
             print("invalid argument, please run script with either create,drop,or import")
 
